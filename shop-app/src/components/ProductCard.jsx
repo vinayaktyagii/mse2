@@ -1,0 +1,40 @@
+import React from 'react';
+
+function StarRating({ rating }) {
+  return (
+    <div className="stars">
+      {[1, 2, 3, 4, 5].map(star => (
+        // BUG 9 FIX: Changed Math.floor(rating) to Math.round(rating).
+        // Math.floor rounds 4.5 down to 4, so a 4.5-rated product shows only 4 stars.
+        // Math.round correctly rounds 4.5 up to 5 filled stars.
+        <span key={star} className={star <= Math.round(rating) ? 'star filled' : 'star'}>★</span>
+      ))}
+      <span className="rating-value">({rating})</span>
+    </div>
+  );
+}
+
+export default function ProductCard({ product, onAddToCart, inCart }) {
+  return (
+    <div className="product-card">
+      <div className="product-image-wrap">
+        <img src={product.image} alt={product.name} className="product-image" loading="lazy" />
+        <span className="product-category">{product.category}</span>
+      </div>
+      <div className="product-body">
+        <h3 className="product-name">{product.name}</h3>
+        <p className="product-desc">{product.description}</p>
+        <StarRating rating={product.rating} />
+        <div className="product-footer">
+          <span className="product-price">₹{product.price.toLocaleString('en-IN')}</span>
+          <button
+            className={`add-btn ${inCart ? 'in-cart' : ''}`}
+            onClick={() => onAddToCart(product)}
+          >
+            {inCart ? '✓ Added' : '+ Add to Cart'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
